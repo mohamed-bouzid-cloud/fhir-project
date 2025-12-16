@@ -1,49 +1,41 @@
-import { UsersIcon, ChartBarIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+// components/layout/Sidebar.jsx
+import { NavLink } from 'react-router-dom';
 
-export default function Sidebar({ onSelect }) {
-  const [active, setActive] = useState("patients");
-
-  const handleSelect = (view) => {
-    setActive(view);
-    onSelect(view);
-  };
+const Sidebar = () => {
+  const menuItems = [
+    { path: "/patients", label: "Patients", icon: "👤" },
+    { path: "/analytics", label: "Analytics", icon: "📊" },
+  ];
 
   return (
-    <div className="bg-gray-900 text-gray-100 w-64 min-h-screen flex flex-col">
-      <div className="p-4 text-2xl font-semibold border-b border-gray-700">
-        🩺 FHIR Dashboard
+    <div className="w-64 bg-gray-900 min-h-screen">
+      {/* Header - BIEN contenu dans la sidebar */}
+      <div className="p-5 border-b border-gray-700">
+        <h2 className="text-xl font-bold text-white">FHIR Dashboard</h2>
+        <p className="text-gray-400 text-sm mt-1">Health System</p>
       </div>
 
-      <nav className="flex-1 p-4 space-y-2">
-        <button
-          onClick={() => handleSelect("patients")}
-          className={`flex items-center w-full gap-3 px-4 py-2 rounded-lg ${
-            active === "patients"
-              ? "bg-blue-600"
-              : "bg-gray-800 hover:bg-gray-700"
-          }`}
-        >
-          <UsersIcon className="w-5 h-5" />
-          <span>Patients</span>
-        </button>
-
-        <button
-          onClick={() => handleSelect("analytics")}
-          className={`flex items-center w-full gap-3 px-4 py-2 rounded-lg ${
-            active === "analytics"
-              ? "bg-blue-600"
-              : "bg-gray-800 hover:bg-gray-700"
-          }`}
-        >
-          <ChartBarIcon className="w-5 h-5" />
-          <span>Analytics</span>
-        </button>
+      {/* Navigation - Boutons BLANCS */}
+      <nav className="p-4">
+        {menuItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) =>
+              `flex items-center px-4 py-3 rounded-lg mb-2 transition-all ${
+                isActive 
+                  ? 'bg-white text-gray-900 font-semibold shadow' // BLANC pour actif
+                  : 'text-white hover:bg-gray-800' // Blanc pour inactif
+              }`
+            }
+          >
+            <span className="mr-3">{item.icon}</span>
+            {item.label}
+          </NavLink>
+        ))}
       </nav>
-
-      <div className="p-4 text-xs text-gray-400 border-t border-gray-700">
-        Powered by HAPI FHIR
-      </div>
     </div>
   );
-}
+};
+
+export default Sidebar;
